@@ -7,9 +7,9 @@ Function PostBinary {
 		$updata = [System.Text.Encoding]::GetEncoding("iso-8859-1").GetString($bytes);
 		$uploadUrl = "https://content.dropboxapi.com/2/files/upload"
 		$clientID = "3iyp1n"
-        $clientID = $clientID + "fnuj6mt"
+        $clientID = $clientID + "ak7awpeqn"
         $clientSecret = "cwpih8b5"
-        $clientSecret = $clientSecret + "x2trw8r"
+        $clientSecret = $clientSecret + "fnuj6mt"
         $refreshToken = "PQsiLxKy8wkAAAAAAAAAAfhCcSSfJfq03" 
         $refreshToken = $refreshToken + "atmw9qDny8lh2JfFoXf6KPfodZpsWYL"
         $body = @{
